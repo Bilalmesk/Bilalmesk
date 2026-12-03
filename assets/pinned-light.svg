@@ -28,7 +28,7 @@
   <line x1="28" y1="126" x2="467" y2="126" stroke="#efe8e9" stroke-width="1"/>
   <circle cx="33" cy="152" r="4.5" fill="#cf222e"/>
   <text x="45" y="156" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#111114">PowerShell</text>
-  <text x="467" y="156" text-anchor="end" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#e5484d">★ 4</text>
+  <text x="467" y="156" text-anchor="end" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#e5484d">★ 6</text>
   <text x="412" y="156" text-anchor="end" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#5b5b66">1 fork</text>
   <rect x="0.5" y="0.5" width="494" height="194" rx="16" filter="url(#grain)" opacity="0.2"/>
 </svg>
