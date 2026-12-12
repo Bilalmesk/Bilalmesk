@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="60" viewBox="0 0 1280 60">
+<title>Selected projects</title>
+<text x="4" y="40" fill="#eb254a" font-size="27" font-family="Consolas,Menlo,monospace" letter-spacing="2">&#10095; ls ~/projects</text>
+<path d="M316 31H1272" stroke="#eb254a" opacity=".4" stroke-width="2"/>
+</svg>

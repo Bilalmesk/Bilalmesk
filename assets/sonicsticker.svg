@@ -1,15 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="240" viewBox="0 0 600 240">
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="232" viewBox="0 0 580 232" font-family="Segoe UI,Arial,sans-serif" fill="#fffafd">
 <title>SonicSticker — Sound stickers for WhatsApp</title>
-<defs>
-<radialGradient id="halo" cx="85%" cy="40%" r="65%"><stop stop-color="#ffc461" stop-opacity=".26"/><stop offset="1" stop-color="#ffc461" stop-opacity="0"/></radialGradient>
-<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1.4" fill="#ffc461" opacity=".35"/></pattern>
-</defs>
-<rect width="600" height="240" rx="20" fill="#161320"/>
-<rect width="600" height="240" rx="20" fill="url(#halo)"/>
-<path d="M390 5H584V235H390Z" fill="url(#dots)"/>
-<g fill="none" stroke="#ffc461" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="translate(493 117)"><path d="M-55 -7v14"/><path d="M-44 -19v38"/><path d="M-33 -32v64"/><path d="M-22 -16v32"/><path d="M-11 -28v56"/><path d="M0 -51v102"/><path d="M11 -35v70"/><path d="M22 -13v26"/><path d="M33 -25v50"/><path d="M44 -19v38"/><path d="M55 -6v12"/></g>
-<text x="32" y="57" font-family="Consolas,monospace" font-size="21" letter-spacing="3" fill="#ffc461">02 / AUDIO</text>
-<path stroke="#ffc461" stroke-width="4" fill="none" d="M554 48l18-18m-17 0h17v17"/>
-<g font-family="Segoe UI,Arial,sans-serif"><text x="30" y="134" font-size="43" letter-spacing="-1.4" font-weight="700" fill="#fff9f4">SonicSticker</text>
-<text x="32" y="181" font-size="24" fill="#e1dbe7">Sound stickers for WhatsApp</text></g>
+<rect x="1" y="1" width="578" height="230" rx="14" fill="#121115" stroke="#41232e" stroke-width="2"/>
+<g transform="translate(490 101)" stroke="#ff3558" fill="none">
+<path d="M-58 -37v-19h19M39 -56h19v19M58 37v19H39M-39 56h-19V37" stroke-width="3"/>
+<g transform="scale(.78)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M-55 -7v14"/><path d="M-44 -19v38"/><path d="M-33 -32v64"/><path d="M-22 -16v32"/><path d="M-11 -28v56"/><path d="M0 -51v102"/><path d="M11 -35v70"/><path d="M22 -13v26"/><path d="M33 -25v50"/><path d="M44 -19v38"/><path d="M55 -6v12"/></g>
+</g>
+<text x="28" y="45" font-family="Consolas,Menlo,monospace" font-size="20" fill="#ff4564">❯ ~/sonicsticker</text>
+<text x="27" y="104" font-size="39" font-weight="700" letter-spacing="-1">SonicSticker</text>
+<text x="29" y="145" font-size="23" fill="#cec4cb">Sound stickers for WhatsApp</text>
+<circle cx="36" cy="196" r="6" fill="#ff3558"/>
+<text x="52" y="203" font-family="Consolas,Menlo,monospace" font-size="19" fill="#cec4cb">TypeScript · ★ 2</text>
+<text x="525" y="204" font-size="28" fill="#ff3558">↗</text>
 </svg>

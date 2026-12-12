@@ -1,13 +1,6 @@
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
-    <img src="./assets/banner-light.svg" alt="Meskine Morty — automation, reverse engineering and media tools" width="100%" />
-  </picture>
-</div>
+![Meskine Morty — automation, reverse engineering and media tools. Annual contributions and activity over the last 30 days.](./assets/banner-dark.svg)
 
-I’m **Meskine Morty**. I build tools for everyday problems, from recovering a desktop after a power cut to typesetting Arabic screenshots for an app launch. I keep data on your device whenever I can.
-
-## Selected work
+![Selected projects](./assets/projects.svg)
 
 <p align="center">
 <a href="https://github.com/Bilalmesk/session-recovery"><img width="360" src="./assets/session-recovery.svg" alt="Session Recovery — Restore your Windows workspace" /></a>
@@ -17,6 +10,8 @@ I’m **Meskine Morty**. I build tools for everyday problems, from recovering a 
 </p>
 
 [Set up Session Recovery](https://bilalmesk.github.io/session-recovery/) · [Open SonicSticker](https://bilalmesk.github.io/sonicsticker/) · [Get StreamCue](https://bilalmesk.github.io/streamcue/)
+
+I build tools for everyday problems, from recovering a desktop after a power cut to typesetting Arabic screenshots for an app launch. I keep data on your device whenever I can.
 
 ### More tools
 

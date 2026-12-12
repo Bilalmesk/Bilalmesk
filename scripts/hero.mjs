@@ -1,91 +1,128 @@
 import { writeFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
-
 const login = "Bilalmesk";
-const token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
-if (!token) {
-  console.error("Missing GH_TOKEN / GITHUB_TOKEN");
-  process.exit(1);
-}
-
-const query = /* GraphQL */ `
-  query ($login: String!) {
-    user(login: $login) {
-      contributionsCollection {
-        contributionCalendar {
-          totalContributions
-        }
+const query = `query ($login: String!) {
+  user(login: $login) {
+    contributionsCollection {
+      contributionCalendar {
+        totalContributions
+        weeks { contributionDays { contributionCount } }
       }
     }
+    repositories(first: 100, privacy: PUBLIC, isFork: false, ownerAffiliations: OWNER) {
+      nodes { name stargazerCount primaryLanguage { name } }
+    }
   }
-`;
-
-const gql = await fetch("https://api.github.com/graphql", {
-  method: "POST",
-  headers: {
-    Authorization: `bearer ${token}`,
-    "Content-Type": "application/json",
-    "User-Agent": "bilalmesk-profile-hero",
-  },
-  body: JSON.stringify({ query, variables: { login } }),
-});
-
-if (!gql.ok) {
-  console.error(`GitHub API ${gql.status}: ${await gql.text()}`);
-  process.exit(1);
-}
-
-const payload = await gql.json();
-if (payload.errors) {
-  console.error(JSON.stringify(payload.errors, null, 2));
-  process.exit(1);
-}
-
-const contributions = payload.data.user.contributionsCollection.contributionCalendar.totalContributions;
-
-function build(dark) {
-  const sky = dark ? ['#100e20','#451632','#fc5446'] : ['#fff6df','#ffc99d','#ff7359'];
-  const ink = dark ? '#fff6ed' : '#291327';
-  const layers = dark ? ['#ba3645','#79213a','#401630','#190f23'] : ['#ef674d','#c33841','#78263d','#33152e'];
-  let seed = 713;
-  const rand = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  const repeat = (n,fn) => Array.from({length:n},(_,i)=>fn(i)).join('');
-  const ridges = layers.map((fill,i) => {
-    const y = x => Math.round(288+i*29 - Math.max(0,x-535)*.095 - 37*Math.cos(x/73+i*2) - 12*Math.cos(x/21+i) - 6*rand());
-    const line = repeat(151,k => ' '+k*8+','+y(k*8));
-    const forest = i<2 ? '' : repeat(260, k => {
-      const x = Math.floor(k*4.65), h = Math.round((8+rand()*37)*(i-1));
-      return '<use href="#pine" transform="translate('+x+' '+(y(x)+9)+') scale('+h/100+')"/>';
-    });
-    return '<g fill="'+fill+'"><path d="M0 400 L'+line+' L1200 400Z"/>'+forest+'</g>';
-  }).join('\n');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
-<title>Meskine Morty · @Bilalmesk</title>
+}`;
+const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
+if (!token) throw Error("Missing GitHub token");
+const [res, portrait] = await Promise.all([
+  fetch("https://api.github.com/graphql", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + token, "Content-Type":"application/json" },
+    body: JSON.stringify({query, variables:{login}})
+  }),
+  fetch("https://github.com/Bilalmesk.png?size=460")
+]);
+if (!res.ok || !portrait.ok) throw Error("Profile download failed");
+const {data, errors} = await res.json();
+if (errors) throw Error(JSON.stringify(errors));
+const avatar = "data:"+portrait.headers.get("content-type")+";base64,"+Buffer.from(await portrait.arrayBuffer()).toString("base64");
+const user = data.user;
+const calendar = user.contributionsCollection.contributionCalendar;
+const days = calendar.weeks.flatMap(w => w.contributionDays).slice(-30);
+const peak = Math.max(1, ...days.map(d => d.contributionCount));
+const repeat = (n,f)=>Array.from({length:n},(_,i)=>f(i)).join("\n");
+const save = (name,svg)=>writeFileSync(new URL("../assets/"+name+".svg",import.meta.url),svg+"\n");
+const mono = "Consolas,Menlo,monospace";
+function banner(light) {
+  const bg=light?"#fffafa":"#08080d", fg=light?"#151017":"#fffafa";
+  const red=light?"#bd0030":"#ff3154", muted=light?"#604950":"#d6cbd3";
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="480" viewBox="0 0 1280 480" font-family="Segoe UI,Arial,sans-serif" fill="${fg}">
+<title>Meskine Morty — ${calendar.totalContributions} contributions in the last year</title>
 <defs>
-  <linearGradient id="sky" x2="0" y2="1">${sky.map((c,i)=>`<stop offset="${i/2}" stop-color="${c}"/>`).join('')}</linearGradient>
-  <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fff4ac"/><stop offset="1" stop-color="#ff392c"/></linearGradient>
-  <radialGradient id="glow"><stop stop-color="#ff662d"/><stop offset="1" stop-color="#ff5722" stop-opacity="0"/></radialGradient>
-  <clipPath id="frame"><rect width="1200" height="400" rx="24"/></clipPath>
-  <clipPath id="disc"><circle cx="954" cy="178" r="124"/></clipPath>
-  <path id="pine" d="M0 -100L-11 -64L-5 -68L-17 -44L-9 -49L-23 -20L-13 -26L-28 0H28L13 -26L23 -20L9 -49L17 -44L5 -68L11 -64Z"/>
+<clipPath id="frame"><rect width="1280" height="480" rx="26"/></clipPath>
+<clipPath id="portrait"><circle r="136"/></clipPath>
+<radialGradient id="glow"><stop stop-color="#ff003d" stop-opacity="${light ? .32 : .65}"/><stop offset="1" stop-color="#ff003d" stop-opacity="0"/></radialGradient>
+<linearGradient id="wave"><stop stop-color="${red}" stop-opacity="0"/><stop offset=".5" stop-color="${red}"/><stop offset="1" stop-color="#ff0035"/></linearGradient>
+<linearGradient id="bars" x2="0" y2="1"><stop stop-color="#ff6372"/><stop offset="1" stop-color="#bd0030"/></linearGradient>
+<pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M0 36V0H36" fill="none" stroke="${red}" opacity=".16"/></pattern>
+<style>
+@media (prefers-reduced-motion:no-preference){
+.orbit{animation:turn 4.5s cubic-bezier(.2,.7,.25,1)}
+.cursor{animation:blink 1s steps(2) 4}
+.bar{transform-box:fill-box;transform-origin:bottom;animation:rise .85s ease-out backwards}
+}
+@keyframes turn{from{transform:rotate(-150deg)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes rise{from{transform:scaleY(.05)}}
+</style>
 </defs>
 <g clip-path="url(#frame)">
-<rect width="1200" height="400" fill="url(#sky)"/>
-<circle cx="954" cy="178" r="406" fill="url(#glow)"/>
-${repeat(95,()=>`<circle cx="${Math.floor(rand()*1200)}" cy="${Math.floor(rand()*210)}" r="${rand()>.9?1.9:.9}" fill="white" opacity=".6"/>`)}
-<g clip-path="url(#disc)" fill="url(#sun)"><path d="M820 45h270v101H820Z${repeat(10,i=>`M820 ${149+16*i}h270v${14-i}H820Z`)}"/></g>
-${ridges}
-<g fill="${ink}" font-family="Segoe UI,Arial,sans-serif">
-<text x="62" y="86" font-family="Consolas,monospace" font-size="24" letter-spacing="3">@Bilalmesk</text>
-<text x="57" y="176" font-weight="800" font-size="86" letter-spacing="-4">Meskine Morty</text>
-<text x="63" y="224" font-size="26" font-weight="500">Automation · Media tools · Reverse engineering</text>
+<rect width="1280" height="480" fill="${bg}"/>
+<rect x="570" width="710" height="480" fill="url(#grid)"/>
+<ellipse cx="1030" cy="260" rx="370" ry="325" fill="url(#glow)"/>
+<g stroke="url(#wave)" fill="none" opacity=".48">${repeat(36,i=>`<path d="M490 ${410+i*3} C780 ${450-i*5} 809 ${30+i*8} 1010 ${126+i*6} S1260 ${260-i*5} 1360 ${50+i*8}"/>`)}</g>
+<path d="M0 56H1280" stroke="${muted}" opacity=".18"/>
+<circle cx="40" cy="28" r="7" fill="#ff3859"/><circle cx="65" cy="28" r="7" fill="#ffba47"/><circle cx="90" cy="28" r="7" fill="#31ca83"/>
+<g font-family="${mono}" font-size="19" fill="${muted}">
+<text x="128" y="35">bilal@morty <tspan fill="${red}">~/profile</tspan></text>
+<text x="1235" y="35" text-anchor="end">github.com/Bilalmesk</text>
+<text x="59" y="128"><tspan fill="${red}" font-size="28" font-weight="700">❯ </tspan>whoami</text>
 </g>
-<text x="61" y="366" fill="#fff3e8" font-size="21" font-family="Consolas,monospace" letter-spacing="1">${contributions} contributions / 12 months</text>
-</g></svg>`;
+<text x="52" y="224" font-size="94" font-weight="800" letter-spacing="-4">Meskine Morty<tspan class="cursor" fill="${red}" dx="7">_</tspan></text>
+<text x="59" y="277" font-size="28" fill="${muted}">Automation <tspan fill="${red}">/</tspan> Reverse engineering <tspan fill="${red}">/</tspan> Media tools</text>
+<path d="M59 323H720" stroke="${muted}" opacity=".22"/>
+<text x="57" y="392" font-size="52" font-weight="700">${calendar.totalContributions}</text>
+<text x="59" y="425" font-size="17" font-family="${mono}" fill="${muted}" letter-spacing="1">CONTRIBUTIONS · 12 MO</text>
+<text x="315" y="352" font-size="15" font-family="Consolas,monospace" fill="${muted}">ACTIVITY / 30 DAYS</text>
+<g fill="url(#bars)">${repeat(days.length,i=>{
+ const h=4+Math.round(65*days[i].contributionCount/peak);
+ return `<rect class="bar" style="animation-delay:${i*18}ms" x="${315+i*14}" y="${425-h}" width="9" height="${h}" rx="2"/>`;
+})}</g>
+<g transform="translate(1027 267)">
+<circle r="188" fill="${bg}" fill-opacity=".72" stroke="${red}" stroke-opacity=".55"/>
+<g fill="none" stroke="${red}" class="orbit">
+<circle r="177" stroke-dasharray="1.8 7.47" stroke-width="10"/>
+<circle r="161" stroke-width="4" stroke-dasharray="195 43 6 9" />
+<circle r="195" stroke-width="3" stroke-dasharray="84 222" />
+<circle cx="195" r="6" fill="${red}"/><circle cx="-195" r="6" fill="${red}"/>
+</g>
+<circle r="144" fill="${bg}" stroke="${red}" stroke-width="2"/>
+<image href="${avatar}" x="-136" y="-136" width="272" height="272" clip-path="url(#portrait)" preserveAspectRatio="xMidYMid slice"/>
+</g>
+</g>
+<rect x="1" y="1" width="1278" height="478" rx="25" fill="none" stroke="${red}" stroke-opacity=".4" stroke-width="2"/>
+</svg>`;
 }
+save("banner-light",banner(true));
+save("banner-dark",banner(false));
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-for (const theme of ["dark","light"]) {
-  writeFileSync(join(root,"assets","banner-"+theme+".svg"), build(theme==="dark")+"\n");
+const projects = [
+  { slug: "session-recovery", title: "Session Recovery", description: "Restore your Windows workspace",
+    icon: '<rect x="-50" y="-36" width="100" height="67" rx="8"/><path d="M-50 -17H50M-35 -26h1M-23 -26h1M-26 48h52M0 31v17M18 7a18 18 0 1 1-12-16M18 -12V7H0"/>' },
+  { slug: "sonicsticker", title: "SonicSticker", description: "Sound stickers for WhatsApp",
+    icon: '<path d="M-55 -7v14"/><path d="M-44 -19v38"/><path d="M-33 -32v64"/><path d="M-22 -16v32"/><path d="M-11 -28v56"/><path d="M0 -51v102"/><path d="M11 -35v70"/><path d="M22 -13v26"/><path d="M33 -25v50"/><path d="M44 -19v38"/><path d="M55 -6v12"/>' },
+  { slug: "oncf-stop-tracker", title: "ONCF Live Map", description: "Live departures across Morocco",
+    icon: '<rect x="-37" y="-51" width="74" height="83" rx="16"/><path d="M-37 -32H37M-37 1H37M0 -32V1M-20 16h3M17 16h3M-23 32l-15 20M23 32l15 20M-27 45h54"/>' },
+  { slug: "shotforge", title: "shotforge", description: "Localized app store screenshots",
+    icon: '<g transform="rotate(-12)"><rect x="-44" y="-48" width="59" height="94" rx="10"/><rect x="-14" y="-37" width="59" height="94" rx="10" fill="#121115"/><path d="M-1 32l13-21 10 13 8-8 6 16ZM11 45h9"/><circle cx="25" cy="-11" r="5"/></g>' },
+];
+for (const {slug, title, description, icon} of projects) {
+  const repo = user.repositories.nodes.find(r => r.name === slug);
+  if (!repo) throw Error("Missing public project: " + slug);
+  const language = (repo.primaryLanguage?.name ?? "Code").replaceAll("&","&amp;").replaceAll("<","&lt;");
+  save(slug, `<svg xmlns="http://www.w3.org/2000/svg" width="580" height="232" viewBox="0 0 580 232" font-family="Segoe UI,Arial,sans-serif" fill="#fffafd">
+<title>${title} — ${description}</title>
+<rect x="1" y="1" width="578" height="230" rx="14" fill="#121115" stroke="#41232e" stroke-width="2"/>
+<g transform="translate(490 101)" stroke="#ff3558" fill="none">
+<path d="M-58 -37v-19h19M39 -56h19v19M58 37v19H39M-39 56h-19V37" stroke-width="3"/>
+<g transform="scale(.78)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">${icon}</g>
+</g>
+<text x="28" y="45" font-family="${mono}" font-size="20" fill="#ff4564">❯ ~/${slug}</text>
+<text x="27" y="104" font-size="39" font-weight="700" letter-spacing="-1">${title}</text>
+<text x="29" y="145" font-size="23" fill="#cec4cb">${description}</text>
+<circle cx="36" cy="196" r="6" fill="#ff3558"/>
+<text x="52" y="203" font-family="${mono}" font-size="19" fill="#cec4cb">${language} · ★ ${repo.stargazerCount}</text>
+<text x="525" y="204" font-size="28" fill="#ff3558">↗</text>
+</svg>`);
 }
