@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="240" viewBox="0 0 600 240">
+<title>shotforge — Localized app store screenshots</title>
+<defs>
+<radialGradient id="halo" cx="85%" cy="40%" r="65%"><stop stop-color="#bf9fff" stop-opacity=".26"/><stop offset="1" stop-color="#bf9fff" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1.4" fill="#bf9fff" opacity=".35"/></pattern>
+</defs>
+<rect width="600" height="240" rx="20" fill="#161320"/>
+<rect width="600" height="240" rx="20" fill="url(#halo)"/>
+<path d="M390 5H584V235H390Z" fill="url(#dots)"/>
+<g fill="none" stroke="#bf9fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="translate(493 117)"><g transform="rotate(-12)"><rect x="-44" y="-48" width="59" height="94" rx="10"/><rect x="-14" y="-37" width="59" height="94" rx="10" fill="#271f39"/><path d="M-1 32l13-21 10 13 8-8 6 16ZM11 45h9"/><circle cx="25" cy="-11" r="5"/></g></g>
+<text x="32" y="57" font-family="Consolas,monospace" font-size="21" letter-spacing="3" fill="#bf9fff">04 / DESIGN</text>
+<path stroke="#bf9fff" stroke-width="4" fill="none" d="M554 48l18-18m-17 0h17v17"/>
+<g font-family="Segoe UI,Arial,sans-serif"><text x="30" y="134" font-size="43" letter-spacing="-1.4" font-weight="700" fill="#fff9f4">shotforge</text>
+<text x="32" y="181" font-size="24" fill="#e1dbe7">Localized app store screenshots</text></g>
+</svg>

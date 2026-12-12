@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="240" viewBox="0 0 600 240">
+<title>ONCF Live Map — Live departures across Morocco</title>
+<defs>
+<radialGradient id="halo" cx="85%" cy="40%" r="65%"><stop stop-color="#68dfcb" stop-opacity=".26"/><stop offset="1" stop-color="#68dfcb" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1.4" fill="#68dfcb" opacity=".35"/></pattern>
+</defs>
+<rect width="600" height="240" rx="20" fill="#161320"/>
+<rect width="600" height="240" rx="20" fill="url(#halo)"/>
+<path d="M390 5H584V235H390Z" fill="url(#dots)"/>
+<g fill="none" stroke="#68dfcb" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="translate(493 117)"><rect x="-37" y="-51" width="74" height="83" rx="16"/><path d="M-37 -32H37M-37 1H37M0 -32V1M-20 16h3M17 16h3M-23 32l-15 20M23 32l15 20M-27 45h54"/></g>
+<text x="32" y="57" font-family="Consolas,monospace" font-size="21" letter-spacing="3" fill="#68dfcb">03 / RAIL</text>
+<path stroke="#68dfcb" stroke-width="4" fill="none" d="M554 48l18-18m-17 0h17v17"/>
+<g font-family="Segoe UI,Arial,sans-serif"><text x="30" y="134" font-size="43" letter-spacing="-1.4" font-weight="700" fill="#fff9f4">ONCF Live Map</text>
+<text x="32" y="181" font-size="24" fill="#e1dbe7">Live departures across Morocco</text></g>
+</svg>

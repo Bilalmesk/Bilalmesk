@@ -5,31 +5,29 @@
   </picture>
 </div>
 
-## Hi, I’m Meskine Morty 👋
+I’m **Meskine Morty**. I build tools for everyday problems, from recovering a desktop after a power cut to typesetting Arabic screenshots for an app launch. I keep data on your device whenever I can.
 
-I build tools that save me from repeating work, from reopening a Windows desktop after a power cut to laying out the same app screenshots in English and Arabic.
+## Selected work
 
-I work on Windows automation, media tools, and reverse engineering. I like to keep the work on your device whenever I can.
+<p align="center">
+<a href="https://github.com/Bilalmesk/session-recovery"><img width="360" src="./assets/session-recovery.svg" alt="Session Recovery — Restore your Windows workspace" /></a>
+<a href="https://github.com/Bilalmesk/sonicsticker"><img width="360" src="./assets/sonicsticker.svg" alt="SonicSticker — Sound stickers for WhatsApp" /></a>
+<a href="https://github.com/Bilalmesk/oncf-stop-tracker"><img width="360" src="./assets/oncf-stop-tracker.svg" alt="ONCF Live Map — Live departures across Morocco" /></a>
+<a href="https://github.com/Bilalmesk/shotforge"><img width="360" src="./assets/shotforge.svg" alt="shotforge — Localized app store screenshots" /></a>
+</p>
 
-### Selected projects
-
-| Project | What you can do |
-| :--- | :--- |
-| **[Session Recovery](https://github.com/Bilalmesk/session-recovery)** | Reopen Windows apps, Explorer folders, and browser tabs after a crash or power cut. [Setup guide](https://bilalmesk.github.io/session-recovery/) |
-| **[SonicSticker](https://github.com/Bilalmesk/sonicsticker)** | Pair a GIF, photo, or clip with sound to make a WhatsApp sticker that plays when tapped. [Open the studio](https://bilalmesk.github.io/sonicsticker/) |
-| **[ONCF Live Map](https://github.com/Bilalmesk/oncf-stop-tracker)** | Explore Morocco’s rail network, check live station departures, and see scheduled times for each stop. |
-| **[shotforge](https://github.com/Bilalmesk/shotforge)** | Generate localized App Store and Google Play screenshots with Arabic text shaping, in the browser or from the command line. |
-| **[StreamCue](https://github.com/Bilalmesk/streamcue)** | Adjust playback speed and skip intros on Netflix, Crunchyroll, Prime Video, and YouTube. [Get the extension](https://bilalmesk.github.io/streamcue/) |
+[Set up Session Recovery](https://bilalmesk.github.io/session-recovery/) · [Open SonicSticker](https://bilalmesk.github.io/sonicsticker/) · [Get StreamCue](https://bilalmesk.github.io/streamcue/)
 
 ### More tools
 
+- **[StreamCue](https://github.com/Bilalmesk/streamcue)** adds playback shortcuts and automatic intro skipping to Netflix, Crunchyroll, Prime Video, and YouTube.
 - **[FFBatch](https://github.com/Bilalmesk/ffmpeg-batch-convert)** runs batches of FFmpeg conversions locally on Windows, macOS, and Linux.
 - **[OpenCode Usage Tracker](https://github.com/Bilalmesk/opencode-usage-tracker)** shows model and provider usage in a read-only dashboard on your machine.
 - **[Mihon extensions](https://github.com/Bilalmesk/mihon-extensions)** bring Arabic manga sources to Mihon and Tachiyomi. [Installation guide](https://bilalmesk.github.io/mihon-extensions/)
 
 [Browse all public repositories →](https://github.com/Bilalmesk?tab=repositories)
 
-### GitHub activity
+## GitHub activity
 
 <div align="center">
 

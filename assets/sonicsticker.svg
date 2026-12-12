@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="240" viewBox="0 0 600 240">
+<title>SonicSticker — Sound stickers for WhatsApp</title>
+<defs>
+<radialGradient id="halo" cx="85%" cy="40%" r="65%"><stop stop-color="#ffc461" stop-opacity=".26"/><stop offset="1" stop-color="#ffc461" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1.4" fill="#ffc461" opacity=".35"/></pattern>
+</defs>
+<rect width="600" height="240" rx="20" fill="#161320"/>
+<rect width="600" height="240" rx="20" fill="url(#halo)"/>
+<path d="M390 5H584V235H390Z" fill="url(#dots)"/>
+<g fill="none" stroke="#ffc461" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="translate(493 117)"><path d="M-55 -7v14"/><path d="M-44 -19v38"/><path d="M-33 -32v64"/><path d="M-22 -16v32"/><path d="M-11 -28v56"/><path d="M0 -51v102"/><path d="M11 -35v70"/><path d="M22 -13v26"/><path d="M33 -25v50"/><path d="M44 -19v38"/><path d="M55 -6v12"/></g>
+<text x="32" y="57" font-family="Consolas,monospace" font-size="21" letter-spacing="3" fill="#ffc461">02 / AUDIO</text>
+<path stroke="#ffc461" stroke-width="4" fill="none" d="M554 48l18-18m-17 0h17v17"/>
+<g font-family="Segoe UI,Arial,sans-serif"><text x="30" y="134" font-size="43" letter-spacing="-1.4" font-weight="700" fill="#fff9f4">SonicSticker</text>
+<text x="32" y="181" font-size="24" fill="#e1dbe7">Sound stickers for WhatsApp</text></g>
+</svg>
