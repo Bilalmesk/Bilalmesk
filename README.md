@@ -1,30 +1,35 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
-    <img src="./assets/banner-light.svg" alt="Meskine Morty — automation, reverse engineering and streaming tooling" width="100%" />
+    <img src="./assets/banner-light.svg" alt="Meskine Morty — automation, reverse engineering and media tools" width="100%" />
   </picture>
 </div>
 
-<div align="center">
+## Hi, I’m Meskine Morty 👋
 
-<img alt="Profile views" src="https://komarev.com/ghpvc/?username=Bilalmesk&amp;label=PROFILE+VIEWS&amp;color=ff2d2d&amp;labelColor=0a0a0a&amp;style=for-the-badge" />
-<img alt="Followers" src="https://img.shields.io/github/followers/Bilalmesk?style=for-the-badge&amp;color=ff2d2d&amp;labelColor=0a0a0a&amp;logo=github&amp;logoColor=ffffff" />
-<img alt="Total stars" src="https://img.shields.io/github/stars/Bilalmesk?style=for-the-badge&amp;color=e11d48&amp;labelColor=0a0a0a&amp;logo=github&amp;logoColor=ffffff" />
-<img alt="Last profile update" src="https://img.shields.io/github/last-commit/Bilalmesk/Bilalmesk?style=for-the-badge&amp;color=b91c1c&amp;labelColor=0a0a0a&amp;label=UPDATED" />
+I build tools that save me from repeating work, from reopening a Windows desktop after a power cut to laying out the same app screenshots in English and Arabic.
 
-</div>
+I work on Windows automation, media tools, and reverse engineering. I like to keep the work on your device whenever I can.
 
-### Hey, I'm Meskine Morty 👋
+### Selected projects
 
-I build small, sharp tools: Windows automation, streaming and reverse-engineering utilities, and
-Android / iOS apps. Self-hosted where possible, read-only where it matters, and always aimed at a
-problem I actually ran into.
+| Project | What you can do |
+| :--- | :--- |
+| **[Session Recovery](https://github.com/Bilalmesk/session-recovery)** | Reopen Windows apps, Explorer folders, and browser tabs after a crash or power cut. [Setup guide](https://bilalmesk.github.io/session-recovery/) |
+| **[SonicSticker](https://github.com/Bilalmesk/sonicsticker)** | Pair a GIF, photo, or clip with sound to make a WhatsApp sticker that plays when tapped. [Open the studio](https://bilalmesk.github.io/sonicsticker/) |
+| **[ONCF Live Map](https://github.com/Bilalmesk/oncf-stop-tracker)** | Explore Morocco’s rail network, check live station departures, and see scheduled times for each stop. |
+| **[shotforge](https://github.com/Bilalmesk/shotforge)** | Generate localized App Store and Google Play screenshots with Arabic text shaping, in the browser or from the command line. |
+| **[StreamCue](https://github.com/Bilalmesk/streamcue)** | Adjust playback speed and skip intros on Netflix, Crunchyroll, Prime Video, and YouTube. [Get the extension](https://bilalmesk.github.io/streamcue/) |
 
----
+### More tools
 
-<sub>01 — ACTIVITY</sub>
+- **[FFBatch](https://github.com/Bilalmesk/ffmpeg-batch-convert)** runs batches of FFmpeg conversions locally on Windows, macOS, and Linux.
+- **[OpenCode Usage Tracker](https://github.com/Bilalmesk/opencode-usage-tracker)** shows model and provider usage in a read-only dashboard on your machine.
+- **[Mihon extensions](https://github.com/Bilalmesk/mihon-extensions)** bring Arabic manga sources to Mihon and Tachiyomi. [Installation guide](https://bilalmesk.github.io/mihon-extensions/)
 
-## 📈 Contributions &amp; Activity
+[Browse all public repositories →](https://github.com/Bilalmesk?tab=repositories)
+
+### GitHub activity
 
 <div align="center">
 
@@ -61,44 +66,3 @@ problem I actually ran into.
     <img width="100%" alt="Animated snake eating my contribution graph" src="https://raw.githubusercontent.com/Bilalmesk/Bilalmesk/output/github-contribution-grid-snake.svg" />
   </picture>
 </div>
-
----
-
-<sub>02 — WORK</sub>
-
-## 🚀 Featured Projects
-
-| Project | What it does | Stack |
-| :-- | :-- | :-- |
-| ⭐ **[session-recovery](https://github.com/Bilalmesk/session-recovery)** | Snapshot and restore Windows apps, Explorer folders and browser tabs after a crash or unexpected shutdown. | `PowerShell` |
-| **[opencode-usage-tracker](https://github.com/Bilalmesk/opencode-usage-tracker)** | Local, read-only OpenCode usage dashboard for free, Go, Zen and external providers. | `HTML` `JavaScript` |
-| **[mihon-extensions](https://github.com/Bilalmesk/mihon-extensions)** | Mihon / Tachiyomi extensions for Arabic manga sources. | `Kotlin` |
-| **[netflix-speed-keys](https://github.com/Bilalmesk/netflix-speed-keys)** | Keyboard shortcuts for Netflix playback speed, with synchronized subtitles. | `JavaScript` |
-
-Also on GitHub: **[winget-pkgs](https://github.com/Bilalmesk/winget-pkgs)** — a fork of the Windows Package Manager manifest repository.
-
----
-
-<sub>03 — STACK</sub>
-
-## 🧰 Toolbox
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/toolbox-dark.svg" />
-    <img alt="PowerShell, JavaScript, HTML, Kotlin, Windows, Git and GitHub" src="./assets/toolbox-light.svg" />
-  </picture>
-</div>
-
----
-
-<sub>04 — NOW</sub>
-
-## 🌱 Currently
-
-- 🔭 Building **[opencode-usage-tracker](https://github.com/Bilalmesk/opencode-usage-tracker)** — local-first, read-only usage analytics.
-- 🧩 Maintaining **[mihon-extensions](https://github.com/Bilalmesk/mihon-extensions)** for Arabic manga sources.
-- 🧪 Exploring agent-driven reverse engineering in **[rea](https://github.com/Bilalmesk/rea)** — from app behaviour down to native binaries.
-- 🐍 Watching the snake above eat my contribution graph — it's hungry, so issues and PRs are welcome.
-
-<div align="center"><sub><i>Build the tool you wish existed.</i></sub></div>

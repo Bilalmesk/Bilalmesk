@@ -104,7 +104,7 @@ const themes = {
 
 const SANS = "'Segoe UI','Helvetica Neue',Arial,sans-serif";
 const MONO = "'JetBrains Mono','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace";
-const projects = ["session-recovery", "opencode-usage-tracker", "mihon-extensions", "netflix-speed-keys"];
+const projects = ["session-recovery", "opencode-usage-tracker", "mihon-extensions", "streamcue"];
 
 function build(t) {
   let cx = 88;
@@ -121,7 +121,7 @@ function build(t) {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-labelledby="heroTitle heroDesc">
   <title id="heroTitle">Meskine Morty — Bilalmesk</title>
-  <desc id="heroDesc">Profile cover styled as a terminal: Meskine Morty, automation, reverse engineering and streaming tooling, ${contributions} contributions in the last twelve months.</desc>
+  <desc id="heroDesc">Profile cover styled as a terminal: Meskine Morty, automation, reverse engineering and media tools, ${contributions} contributions in the last twelve months.</desc>
 
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
@@ -181,7 +181,7 @@ function build(t) {
   <!-- whoami -->
   <text x="88" y="112" font-family="${MONO}" font-size="15" fill="${t.faint}"><tspan fill="${t.accent}">❯</tspan> whoami</text>
   <text x="84" y="196" font-family="${SANS}" font-size="78" font-weight="700" letter-spacing="-2.6" fill="url(#nameFill)">Meskine Morty<tspan class="blink" fill="${t.accent}" font-family="${MONO}" font-weight="400" dx="6">_</tspan></text>
-  <text x="88" y="238" font-family="${SANS}" font-size="21" fill="${t.muted}">Automation, reverse engineering and streaming tooling.</text>
+  <text x="88" y="238" font-family="${SANS}" font-size="21" fill="${t.muted}">Automation, reverse engineering and media tools.</text>
 
   <!-- tools -->
   <text x="88" y="280" font-family="${MONO}" font-size="15" fill="${t.faint}"><tspan fill="${t.accent}">❯</tspan> ls ~/tools</text>

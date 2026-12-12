@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-labelledby="heroTitle heroDesc">
   <title id="heroTitle">Meskine Morty — Bilalmesk</title>
-  <desc id="heroDesc">Profile cover styled as a terminal: Meskine Morty, automation, reverse engineering and streaming tooling, 738 contributions in the last twelve months.</desc>
+  <desc id="heroDesc">Profile cover styled as a terminal: Meskine Morty, automation, reverse engineering and media tools, 738 contributions in the last twelve months.</desc>
 
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
@@ -60,7 +60,7 @@
   <!-- whoami -->
   <text x="88" y="112" font-family="'JetBrains Mono','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="15" fill="#767680"><tspan fill="#ff2d2d">❯</tspan> whoami</text>
   <text x="84" y="196" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="78" font-weight="700" letter-spacing="-2.6" fill="url(#nameFill)">Meskine Morty<tspan class="blink" fill="#ff2d2d" font-family="'JetBrains Mono','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-weight="400" dx="6">_</tspan></text>
-  <text x="88" y="238" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#a3a3ad">Automation, reverse engineering and streaming tooling.</text>
+  <text x="88" y="238" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#a3a3ad">Automation, reverse engineering and media tools.</text>
 
   <!-- tools -->
   <text x="88" y="280" font-family="'JetBrains Mono','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="15" fill="#767680"><tspan fill="#ff2d2d">❯</tspan> ls ~/tools</text>
@@ -76,7 +76,7 @@
     <text x="508" y="320.5" font-family="'JetBrains Mono','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="13" fill="#a3a3ad">mihon-extensions</text>
     <rect x="652" y="300" width="178" height="32" rx="16" fill="#ffffff" fill-opacity="0.035" stroke="#2c161b"/>
     <circle cx="668" cy="316" r="3" fill="#ff4d6d"/>
-    <text x="680" y="320.5" font-family="'JetBrains Mono','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="13" fill="#a3a3ad">netflix-speed-keys</text>
+    <text x="680" y="320.5" font-family="'JetBrains Mono','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="13" fill="#a3a3ad">streamcue</text>
   </g>
 
   <!-- status -->
