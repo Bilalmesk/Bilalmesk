@@ -48,12 +48,13 @@ function banner(light) {
 <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M0 36V0H36" fill="none" stroke="${red}" opacity=".16"/></pattern>
 <style>
 @media (prefers-reduced-motion:no-preference){
-.orbit{animation:turn 4.5s cubic-bezier(.2,.7,.25,1)}
-.cursor{animation:blink 1s steps(2) 4}
-.bar{transform-box:fill-box;transform-origin:bottom;animation:rise .85s ease-out backwards}
+.orbit{animation:turn 12s linear infinite}
+.cursor{animation:blink 1.2s steps(1,end) infinite}
+.bar{transform-box:fill-box;transform-origin:bottom;animation:rise .85s ease-out backwards,shimmer 4s ease-in-out infinite}
 }
-@keyframes turn{from{transform:rotate(-150deg)}}
+@keyframes turn{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @keyframes blink{50%{opacity:0}}
+@keyframes shimmer{0%,40%,100%{opacity:1}20%{opacity:.55}}
 @keyframes rise{from{transform:scaleY(.05)}}
 </style>
 </defs>
