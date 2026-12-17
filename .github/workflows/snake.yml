@@ -4,9 +4,6 @@ on:
   schedule:
     - cron: "0 */12 * * *"
   workflow_dispatch:
-  push:
-    branches:
-      - main
 
 permissions:
   contents: write
@@ -20,8 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Generate snake SVGs
-        uses: Platane/snk@v3
-        id: snake-gif
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
         with:
           github_user_name: Bilalmesk
           outputs: |
@@ -29,7 +25,7 @@ jobs:
             dist/github-contribution-grid-snake-dark.svg?color_snake=%23ff2d2d&color_dots=%230d0d0d,%233d1414,%236b1a1a,%23a51f1f,%23ff3b3b
 
       - name: Publish to output branch
-        uses: crazy-max/ghaction-github-pages@v4
+        uses: crazy-max/ghaction-github-pages@df5cc2bfa78282ded844b354faee141f06b41865 # v4
         with:
           target_branch: output
           build_dir: dist
